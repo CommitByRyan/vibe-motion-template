@@ -1,0 +1,39 @@
+{
+  "name": "vibe-motion-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A topic-agnostic Remotion template for kinetic motion graphics, technical checks, and draft-first publishing.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "compositions": "remotion compositions src/index.tsx",
+    "render:wide": "remotion render src/index.tsx VibeMotionWide outputs/starter/wide.mp4",
+    "render:vertical": "remotion render src/index.tsx VibeMotionVertical outputs/starter/vertical.mp4",
+    "check:video": "node scripts/check-video.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "publish:toutiao": "node integrations/toutiao/cli.mjs",
+    "publish:douyin": "node integrations/douyin/cli.mjs",
+    "mcp:toutiao": "node src/mcp/toutiao-mcp.mjs",
+    "mcp:douyin": "node src/mcp/douyin-mcp.mjs",
+    "smoke:mcp": "node scripts/mcp/smoke.mjs --clean"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "playwright-core": "1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.550",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "reviewer": "",
+  "date": "",
+  "confirm": {
+    "angle": false,
+    "claims": false,
+    "rights": false,
+    "title": false,
+    "cover": false,
+    "platformPolicy": false
+  },
+  "notes": ""
+}

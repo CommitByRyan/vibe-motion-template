@@ -1,0 +1,9 @@
+{
+  "title": "一个可替换的动效模板",
+  "description": "这段文字用于说明视频主题与看点。",
+  "tags": ["动效设计", "模板"],
+  "video": "outputs/starter/wide.mp4",
+  "cover": "outputs/starter/wide-cover.jpg",
+  "declareGenerated": false,
+  "visibility": "public"
+}

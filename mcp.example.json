@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "toutiao": {
+      "command": "node",
+      "args": ["<REPO_ROOT>/src/mcp/toutiao-mcp.mjs"],
+      "env": {
+        "TOUTIAO_ALLOW_PUBLISH": "0"
+      }
+    },
+    "douyin": {
+      "command": "node",
+      "args": ["<REPO_ROOT>/src/mcp/douyin-mcp.mjs"],
+      "env": {
+        "DOUYIN_ALLOW_PUBLISH": "0"
+      }
+    }
+  }
+}
