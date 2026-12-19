@@ -6,6 +6,7 @@
 
 - Node.js 20 或以上，pnpm 10（仓库锁定 `pnpm@10.34.5`）。
 - 技术检查与发布包解析需要 `ffprobe` 在 `PATH` 中可用。
+- 可选配音需要 Python 3.12+、`ffmpeg` 与 `ffprobe`；详见 `docs/voice.md`。
 - 建议使用 Git 管理自己的分支；不要提交 `outputs/` 与 `work/`。
 
 ## 1. 安装与预览
@@ -41,7 +42,18 @@ pnpm render:vertical
 
 这里的输出命名只是模板约定；替换成自己的成片时，可以使用自己的 `outputs/<slug>/` 目录。
 
-## 4. 画面与技术检查
+## 4. 可选：生成配音
+
+```powershell
+pnpm voice:setup
+pnpm voice:demo
+```
+
+产物为 `outputs/starter/wide-voiced.mp4`、`outputs/starter/vertical-voiced.mp4`、
+`outputs/starter/voice/narration-master.wav` 与 `captions.srt`。旁白计划字段、
+自定义命令、ASR 回读与权利边界见 `docs/voice.md`。
+
+## 5. 画面与技术检查
 
 ```powershell
 pnpm check:video outputs/starter/wide.mp4 --profile wide
@@ -52,7 +64,7 @@ pnpm test
 
 `check:video` 只验证尺寸、帧率、时长、编码、像素格式和色彩空间等技术条件。还必须自己抽帧并完整观看一遍成片；无法只凭参数判断节奏、排版与语义是否正确。
 
-## 5. 准备发布包
+## 6. 准备发布包
 
 先检查本机发布环境：
 

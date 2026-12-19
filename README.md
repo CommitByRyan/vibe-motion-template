@@ -1,9 +1,10 @@
 # vibe-motion-template
 
 一个题材无关的 Remotion 动效模板：用一套清晰的工作流，完成文案替换、分镜、
-横竖版独立渲染、抽帧验收与默认草稿优先的平台发布。
+横竖版独立渲染、抽帧验收、可选配音与默认草稿优先的平台发布。
 
-本项目只承诺**通用的 vibe motion 视觉模板能力**，不绑定任何栏目、人物或题材。
+本项目只承诺**通用的 vibe motion 视觉模板与可选配音工作流能力**，不绑定任何栏目、
+人物、题材或特定声线。
 
 ![横版样片抽帧](docs/preview-wide.jpg)
 
@@ -18,6 +19,7 @@
 - 可替换的 `src/starter/story.ts`，将文案、时间点与落版信息集中管理
 - 颗粒、渐变氛围、遮罩入场、版面栅格、3D 卡片与场景切换等可复用组件
 - 参数化视频检查：分辨率、帧率、时长、编码、像素格式与色彩空间
+- 可选配音工作流：逐句限时 TTS、底噪、响度母带、SRT、ASR 回读与音轨封装
 - G0–G7 通用工作流模板：Brief、Claims、Script、Storyboard、Rights、Frame QA、
   Sign-off、Publish
 - 默认草稿优先发布包：SHA-256、人工签收、dry-run、路径越界保护与双门禁
@@ -46,6 +48,16 @@ pnpm test
 
 完整步骤见 `docs/quickstart.md`。
 
+需要配音时，先准备 Python 3.12+、`ffmpeg` 与 `ffprobe`，再运行：
+
+```powershell
+pnpm voice:setup
+pnpm voice:demo
+```
+
+首次会创建仓库内 `.venv`；示例会生成横竖版配音成片。完整字段、ASR 回读与权利边界见
+`docs/voice.md`。
+
 ## 从哪里改自己的内容
 
 | 目标 | 入口 |
@@ -57,6 +69,7 @@ pnpm test
 | 复用入场、遮罩、背景等动效 | `src/components/`、`src/lib/motion.ts` |
 | 改渲染编码参数 | `remotion.config.ts` |
 | 改工作流门禁 | `docs/workflow.md`、`templates/episode/` |
+| 改配音计划或音轨 | `voice/`、`docs/voice.md` |
 | 接入平台发布 | `docs/publishing.md`、`integrations/`、`src/mcp/` |
 
 ## 工作流
@@ -76,6 +89,7 @@ pnpm test
 
 自动化负责重复劳动：渲染、抽帧、编码检查、哈希校验、字段校验与草稿填充。
 题材判断、措辞、画面质量、权利判断、平台规则与最终发布必须由人负责。
+配音模块同样只自动执行生成、测量与封装；声线、听感、授权与平台 AI 标注由人决定。
 
 ## 发布安全边界
 
@@ -99,6 +113,7 @@ docs/                         # 快速开始、流程、权利与发布说明
 integrations/                 # 平台 CLI 适配器
 public/fonts/                 # Noto 字体与 OFL 文本
 scripts/                      # 视频检查与发布包核心
+voice/                        # 可选配音计划、生成、ASR 与封装
 src/components/               # 可复用动效组件
 src/lib/                      # 运动与时间函数
 src/mcp/                      # stdio MCP 发布入口

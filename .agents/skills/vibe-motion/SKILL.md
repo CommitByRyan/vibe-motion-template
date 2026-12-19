@@ -17,6 +17,7 @@ description: "Use when planning, adapting, producing, or reviewing a motion-grap
 - 横版与竖版分别设计。竖版不得由横版裁切，横版不得由竖版拉伸。
 - 事实与观点分开标记。观点、虚构或示意内容必须明确身份，不能伪装成事实。
 - 制作自动化，发布不由程序自行决定。默认只生成草稿或待发布包。
+- 配音是可选模块。自动生成、限时、母带、回读与封装不等于声音授权或最终听感通过。
 
 ## 推进顺序
 
@@ -41,6 +42,9 @@ description: "Use when planning, adapting, producing, or reviewing a motion-grap
 4. 渲染前先抽帧看关键画面，检查遮挡、断行、安全区与节奏；结构正确不代表画面合格。
 5. 运行 `pnpm check:video <file> --profile wide|vertical`、`pnpm typecheck` 和
    `pnpm test`。命令细节见 `docs/quickstart.md`。
+6. 需要配音时，先写 `voice/*.narration.json`，运行 `pnpm voice:setup`、
+   `pnpm voice:build`、`pnpm voice:mux`；可选运行 `pnpm voice:asr`。声线、读音、
+   授权与听感按 `references/voice-qa.md` 由人确认。
 
 ## 发布边界
 
@@ -54,3 +58,4 @@ description: "Use when planning, adapting, producing, or reviewing a motion-grap
 - `docs/workflow.md`：G0–G7 与自动化/人审分工。
 - `docs/rights-and-compliance.md`：权利、事实与平台边界。
 - `docs/publishing.md` 与 `integrations/`：发布包与平台入口。
+- `docs/voice.md`：可选配音字段、命令、ASR 与安全边界。

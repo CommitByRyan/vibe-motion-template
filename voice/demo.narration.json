@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "provider": "edge-tts",
+  "voiceId": "zh-CN-YunjianNeural",
+  "language": "zh-CN",
+  "baseRate": 1.06,
+  "maxRate": 1.42,
+  "pitchHz": -2,
+  "volume": "+0%",
+  "audio": {
+    "sampleRate": 48000,
+    "targetLufs": -18,
+    "truePeakDb": -1.5,
+    "roomTone": {
+      "mode": "synthetic",
+      "rmsDb": -54,
+      "seed": 20261219
+    }
+  },
+  "totalSeconds": 18,
+  "keywords": [
+    {"label": "节奏", "terms": ["节奏", "动作"]},
+    {"label": "主角", "terms": ["同一帧", "主角"]},
+    {"label": "留白", "terms": ["何时不动", "不动"]},
+    {"label": "替换", "terms": ["你的故事"]}
+  ],
+  "lines": [
+    {
+      "id": "L01",
+      "scene": "OPEN",
+      "start": 0.25,
+      "end": 3.45,
+      "text": "让想法动起来。不是装饰，是让信息有先后。"
+    },
+    {
+      "id": "L02",
+      "scene": "RHYTHM",
+      "start": 3.65,
+      "end": 7.05,
+      "text": "先有节奏，再有动作。一拍只做一件事。"
+    },
+    {
+      "id": "L03",
+      "scene": "RULES",
+      "start": 7.25,
+      "end": 10.75,
+      "text": "同一帧只留一个主角，动作才有意义。"
+    },
+    {
+      "id": "L04",
+      "scene": "CONTRAST",
+      "start": 12.1,
+      "end": 14.8,
+      "text": "节奏不是一直快，而是知道何时不动。"
+    },
+    {
+      "id": "L05",
+      "scene": "CLOSE",
+      "start": 15.2,
+      "end": 17.4,
+      "text": "把这里换成你的故事。"
+    }
+  ]
+}

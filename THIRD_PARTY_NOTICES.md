@@ -35,4 +35,21 @@ Remotion 使用独立许可。按当前包内 `LICENSE.md`，个人、员工不�
 
 `package.json` 中其余开发依赖，以及 `pnpm-lock.yaml` 解析出的传递依赖，分别适用各自包内 LICENSE 或 COPYING 文件。使用或再分发前请检查目标版本；本仓库不复制这些依赖的源码。
 
+## Optional Python voice dependencies
+
+版本以 `voice/requirements*.txt` 为准；这些包未复制进仓库。
+
+| 组件 | 版本 | 许可 |
+| --- | --- | --- |
+| `edge-tts` | 7.4.2 | LGPL-3.0-only AND MIT |
+| `numpy` | 2.5.4 | BSD-3-Clause 等组合许可 |
+| `soundfile` | 0.14.0 | BSD-3-Clause |
+| `faster-whisper` | 1.2.1 | MIT |
+
+`edge-tts` 只是调用 Microsoft Edge 在线语音服务的第三方客户端。服务可用性、语音输出用途、
+商业使用与再分发条件不由本仓库授予，使用前请核对对应版本和服务条款。faster-whisper
+模型权重另有各自许可，下载和商用前应单独确认。
+`pip` 按 `voice/requirements*.txt` 解析出的传递依赖分别适用各自包内 LICENSE 或 COPYING
+文件；本仓库不复制这些依赖的源码。
+
 本仓库中的产品名称、项目方向与路线图由维护者决定，详见 `NOTICE.md`。第三方名称与商标归各自持有人所有。
